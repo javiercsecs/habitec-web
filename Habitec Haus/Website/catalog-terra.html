@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Línea TERRA | Habitec Haus</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+        integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        :root {
+            /* Common Tokens */
+            --color-accent: #c2a77d;
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+            /* Default Dark Theme (Website Match) */
+            --color-bg: #09090b;
+            --color-surface: #121214;
+            --color-text: #fafafa;
+            --color-text-muted: #a1a1aa;
+            --color-border: #27272a;
+            --page-bg: #000000;
+            --card-bg: #121214;
+        }
+
+        [data-theme="light"] {
+            --color-bg: #f8f8f8;
+            --color-surface: #ffffff;
+            --color-text: #1a1a1a;
+            --color-text-muted: #666666;
+            --color-border: #e2e2e2;
+            --page-bg: #ffffff;
+            --card-bg: #fdfdfd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-control {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-control:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: #000;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #e0c8a3;
+            color: #000;
+        }
+
+        /* Catalog Layout */
+        .catalog-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            background-color: var(--color-bg);
+        }
+
+        .page {
+            background: var(--page-bg);
+            min-height: 1250px;
+            margin-bottom: 3rem;
+            padding: 4rem 5rem;
+            border-radius: 2px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header / Cover Style */
+        .cover-header {
+            text-align: left;
+            margin-bottom: 4rem;
+        }
+
+        .linea-title {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--color-accent);
+            line-height: 0.9;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .brand-text {
+            font-family: var(--font-display);
+            letter-spacing: 0.3em;
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            margin-top: 1rem;
+        }
+
+        /* Typography */
+        h2 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            border-left: 2px solid var(--color-accent);
+            padding-left: 1.5rem;
+            color: var(--color-text);
+        }
+
+        h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--color-text);
+        }
+
+        .lead-text {
+            font-size: 1.3rem;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--color-text-muted);
+        }
+
+        /* Content Blocks */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 2rem;
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Bullet Points */
+        .custom-list {
+            list-style: none;
+            margin-top: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .custom-list li {
+            position: relative;
+            padding-left: 1.8rem;
+            color: var(--color-text);
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .custom-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.55rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-accent);
+        }
+
+        /* Footer Criterion */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding-top: 2rem;
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-text-muted);
+        }
+
+        /* Logo Component */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* Loading spinner para el PDF */
+        #loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: var(--color-accent);
+            font-family: var(--font-display);
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(194, 167, 125, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--color-accent);
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <h2>Generando PDF de Alta Calidad...</h2>
+        <p>Por favor espera un momento sin cerrar la ventana.</p>
+    </div>
+
+    <div class="controls no-print" data-html2canvas-ignore="true">
+        <a href="index.html" class="btn-control" style="text-decoration: none;">
+            Volver
+        </a>
+        <button class="btn-control" id="themeToggle">
+            <span id="themeLabel">Modo Claro</span>
+        </button>
+        <button class="btn-control btn-primary" onclick="downloadPDF()">
+            Descargar PDF
+        </button>
+    </div>
+
+    <div class="catalog-container" id="catalog-content">
+
+        <!-- PAGE 1: COVER -->
+        <div class="page">
+            <div class="cover-header">
+                <div class="logo">
+                    <svg viewBox="0 0 100 100" fill="none">
+                        <path d="M 40,88 L 12,88 L 12,12 L 40,12 L 40,38 L 68,38" stroke="#c2a77d" stroke-width="8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M 60,12 L 88,12 L 88,88 L 60,88 L 60,62 L 32,62" stroke="#c2a77d" stroke-width="8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="brand-text" style="margin: 0;">Habitec Haus</span>
+                </div>
+                <div style="margin-top: 6rem;">
+                    <h1 class="linea-title">Línea<br>TERRA</h1>
+                    <p class="brand-text">Módulos Habitables</p>
+                </div>
+            </div>
+
+            <div class="image-wrapper" style="height: 480px; margin-bottom: 4rem;">
+                <img src="img/terra-catalog/cover.png" alt="Terra Model">
+            </div>
+
+            <div style="max-width: 800px;">
+                <p class="lead-text">
+                    Habitec presenta la Línea TERRA, una línea de módulos habitables contemporáneos diseñada para
+                    quienes buscan calidad constructiva, eficiencia y diseño, con tiempos de ejecución notablemente
+                    reducidos.
+                </p>
+                <p class="lead-text">
+                    Pensados para nuevas formas de habitar, trabajar y emprender, los módulos TERRA ofrecen una solución
+                    arquitectónica flexible, elegante y funcional, sin recurrir a la obra tradicional.
+                </p>
+            </div>
+
+            <div class="footer">
+                <span>Catálogo de Producto 2026</span>
+                <span>Habitec Haus - Buenos Aires</span>
+            </div>
+        </div>
+
+        <!-- PAGE 2: CONCEPTO & TECNOLOGIA -->
+        <div class="page">
+            <h2>Espacios habitables, eficientes y listos en pocos días</h2>
+            <p>La Línea TERRA se distingue por su concepto claro: módulos habitables, eficientes, simples y de rápida
+                instalación, que permiten crear o ampliar espacios con una inversión optimizada y resultados inmediatos.
+            </p>
+            <p>Son ideales para oficinas, estudios profesionales, consultorios, espacios comerciales o usos
+                residenciales, combinando practicidad, confort y una estética alineada con el diseño actual.</p>
+
+            <div class="image-wrapper" style="height: 350px; margin: 2rem 0;">
+                <img src="img/terra-catalog/exterior.png" alt="Exterior Terra">
+            </div>
+
+            <h2>Construcción en seco con paneles SIP de 100 mm</h2>
+            <p>Los módulos están construidos mediante un sistema de construcción en seco con paneles SIP (Structural
+                Insulated Panels) de 100 mm, una tecnología de alto rendimiento utilizada en arquitectura moderna a
+                nivel internacional.</p>
+
+            <h3>Este sistema constructivo ofrece ventajas sustanciales:</h3>
+            <ul class="custom-list">
+                <li>Excelente aislación térmica y acústica, optimizando el confort interior</li>
+                <li>Mayor eficiencia energética, reduciendo el consumo a lo largo del tiempo</li>
+                <li>Alta resistencia estructural, con menor peso que la construcción tradicional</li>
+                <li>Precisión constructiva y montaje rápido, minimizando plazos de ejecución</li>
+                <li>Proceso limpio y sustentable, con bajo impacto ambiental</li>
+            </ul>
+
+            <p>Gracias a esta tecnología, los módulos TERRA alcanzan un equilibrio superior entre diseño, durabilidad y
+                eficiencia.</p>
+
+            <div class="footer">
+                <span>Línea TERRA - Especificaciones Técnicas</span>
+                <span>Página 02</span>
+            </div>
+        </div>
+
+        <!-- PAGE 3: INTERIOR y DISEÑO -->
+        <div class="page">
+            <h2>Diseño contemporáneo y terminaciones de calidad</h2>
+            <p>La Línea TERRA presenta una estética moderna, sobria y atemporal, con terminaciones cuidadas y materiales
+                seleccionados para ofrecer una experiencia de uso confortable y duradera. Cada módulo se integra con
+                naturalidad tanto en contextos urbanos como en entornos más abiertos, manteniendo siempre una imagen
+                arquitectónica actual.</p>
+
+            <div class="image-wrapper" style="height: 350px; margin: 2rem 0;">
+                <img src="img/terra-catalog/interior.png" alt="Interior Terra OSB">
+            </div>
+
+            <h2>Interior en OSB: carácter, funcionalidad y eficiencia</h2>
+            <p>El interior de los módulos TERRA se resuelve con placas de OSB (Oriented Strand Board), un material
+                ampliamente valorado en la arquitectura contemporánea por su resistencia, versatilidad y estética
+                distintiva.</p>
+
+            <h3>Entre sus principales cualidades se destacan:</h3>
+            <ul class="custom-list">
+                <li>Alta resistencia estructural, apta para uso intensivo</li>
+                <li>Estética moderna de inspiración industrial, que aporta carácter y calidez</li>
+                <li>Funciona como terminación decorativa, evitando revestimientos adicionales</li>
+                <li>Solución económica y eficiente, alineada con el concepto modular</li>
+                <li>Material sustentable, que optimiza el uso de recursos forestales</li>
+                <li>Instalación rápida y precisa, coherente con la construcción en seco</li>
+            </ul>
+
+            <p>El resultado es un espacio interior funcional, expresivo y listo para ser utilizado desde el primer día.
+            </p>
+
+            <p>Como alternativa, se ofrece la opción de revestimiento interior en placas de PVC, una solución de
+                terminación prolija, resistente a la humedad y de muy bajo mantenimiento, ideal para consultorios,
+                locales comerciales o espacios de alto tránsito.</p>
+
+            <div class="footer">
+                <span>Habitec Haus - Interior y Acabados</span>
+                <span>Página 03</span>
+            </div>
+        </div>
+
+        <!-- PAGE 4: OPCIONALES E INSTALACION -->
+        <div class="page">
+            <h2>Versión base y opciones de personalización</h2>
+            <p>Los módulos de la Línea TERRA se ofrecen en una versión base, concebida como una solución eficiente y
+                accesible, que puede evolucionar y personalizarse según las necesidades de cada cliente.</p>
+
+            <h3>A partir de esta base, es posible incorporar distintos opcionales y adicionales, entre ellos:</h3>
+            <ul class="custom-list">
+                <li>Instalación eléctrica completa, lista para uso inmediato</li>
+                <li>Piso flotante, con diseño a elección y zócalos incluidos</li>
+                <li>Revestimiento interior en placas de PVC</li>
+                <li>Posibilidad de incorporar baño y/o cocina, transformando el módulo en un espacio completamente
+                    autónomo</li>
+            </ul>
+
+            <p>Este enfoque modular permite comenzar con una solución simple y escalar el proyecto en el tiempo,
+                manteniendo siempre la coherencia estética, la calidad constructiva y la eficiencia que caracterizan a
+                la Línea TERRA.</p>
+
+            <h2>Aberturas de aluminio Módena con vidrio de seguridad</h2>
+            <p>Los módulos incorporan aberturas de aluminio línea Módena, reconocidas por su durabilidad, prestaciones y
+                diseño equilibrado. Se combinan con vidrios de seguridad laminados 3+3, que aportan mayor protección,
+                confort y entrada de luz natural.</p>
+            <p>Las dimensiones, ubicación y orientación de las aberturas son completamente personalizables, permitiendo
+                adaptar cada módulo a su entorno y al uso previsto.</p>
+
+            <h2>Instalación en destino, sin obra ni maquinaria pesada</h2>
+            <p>La Línea TERRA se arma íntegramente en destino, transportando los materiales en un flete convencional,
+                sin necesidad de grúas, camiones especiales ni equipos pesados. Este sistema reduce costos logísticos,
+                facilita la instalación en distintos contextos y acorta significativamente los tiempos de ejecución.</p>
+            <p>El plazo de armado es de 3 a 5 días, dependiendo de la superficie del módulo y de las terminaciones
+                seleccionadas.</p>
+
+            <div class="footer">
+                <span>Personalización y Logística</span>
+                <span>Página 04</span>
+            </div>
+        </div>
+
+        <!-- PAGE 5: ESTRUCTURA EXTERIOR y CIERRE -->
+        <div class="page">
+
+            <h2>Bases listas para instalar en cualquier superficie</h2>
+            <p>Cada módulo incluye un sistema completo de bases compuesto por dados de cemento, estructura de acero
+                galvanizado y base de madera contrachapada laminada especial para pisos.</p>
+            <p>Gracias a este sistema, el módulo puede instalarse sin preparación previa del suelo, apoyándose
+                directamente sobre tierra, césped, piedra o superficies de cemento, sin necesidad de fundaciones
+                tradicionales.</p>
+
+            <h2>Medidas estándar y desarrollos a medida</h2>
+            <p>La Línea TERRA ofrece medidas estándar que van desde los 5 hasta los 18 m², ideales para una rápida
+                implementación. Asimismo, Habitec desarrolla proyectos a medida, adaptando dimensiones, distribución y
+                terminaciones según los requerimientos específicos de cada cliente.</p>
+
+            <h2>Techo aislado y seguro</h2>
+            <p>El techo está resuelto con paneles SIP de 100 mm, garantizando una aislación térmica integral, y se
+                complementa con chapa acanalada con caída libre, un sistema confiable que asegura correcto escurrimiento
+                del agua, durabilidad y protección frente a filtraciones.</p>
+
+            <h2>Revestimiento exterior SMART PANEL</h2>
+            <p>El exterior de los módulos TERRA está revestido con SMART PANEL, un material de última generación que
+                ofrece una estética cuidada y contemporánea. No es madera, pero mantiene una apariencia cálida, con
+                ventajas clave:</p>
+            <ul class="custom-list">
+                <li>Libre de mantenimiento</li>
+                <li>Alta resistencia a la intemperie</li>
+                <li>Estabilidad dimensional</li>
+                <li>Posibilidad de pintarse en cualquier color, permitiendo una personalización total</li>
+            </ul>
+
+            <div
+                style="margin-top: 4rem; padding: 3rem; background: var(--card-bg); border: 1px solid var(--color-border); text-align: center; border-radius: 4px;">
+                <h2
+                    style="border: none; padding: 0; justify-content: center; display: flex; color: var(--color-accent); font-weight: 500;">
+                    Habitec | Arquitectura modular inteligente</h2>
+                <p style="margin-bottom: 0;">Con la Línea TERRA, Habitec consolida una propuesta de arquitectura modular
+                    eficiente, flexible y de diseño, pensada para responder a las exigencias actuales del mercado con
+                    soluciones rápidas, durables y estéticamente consistentes.</p>
+            </div>
+
+            <div class="footer">
+                <span>Construcción y Acabados Exteriores</span>
+                <span>Página 05</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const toggle = document.getElementById('themeToggle');
+        const label = document.getElementById('themeLabel');
+        const body = document.body;
+
+        toggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            document.documentElement.setAttribute('data-theme', newTheme);
+            label.textContent = newTheme === 'dark' ? 'Modo Claro' : 'Modo Digital (Oscuro)';
+        });
+
+        // Function to download the catalog as PDF with exact styling
+        function downloadPDF() {
+            // Show loading spinner
+            document.getElementById('loading-overlay').style.display = 'flex';
+
+            const element = document.getElementById('catalog-content');
+
+            // Render settings to ensure it matches exactly the visual dark mode experience
+            const opt = {
+                margin: 0,
+                filename: 'Habitec_Haus-Catalogo_TERRA.pdf',
+                image: { type: 'jpeg', quality: 1.0 },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    windowWidth: 1000 // Force 1000px width for rendering regardless of browser window
+                },
+                jsPDF: {
+                    unit: 'px',
+                    format: [1000, 1414], // Maintain exact 1000px width ratio
+                    orientation: 'portrait'
+                }
+            };
+
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                opt.html2canvas.backgroundColor = '#09090b';
+            } else {
+                opt.html2canvas.backgroundColor = '#f8f8f8';
+            }
+
+            // Generate and save the PDF, wait 500ms before starting to let loading screen show
+            setTimeout(() => {
+                html2pdf().set(opt).from(element).save().then(() => {
+                    document.getElementById('loading-overlay').style.display = 'none';
+                });
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>
