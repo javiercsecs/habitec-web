@@ -122,62 +122,59 @@
             flex-direction: column;
         }
 
-        /* Header / Cover Style */
-        .cover-header {
-            text-align: left;
-            margin-bottom: 4rem;
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-display);
+            font-weight: 300;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--color-text);
         }
 
         .linea-title {
-            font-family: var(--font-display);
-            font-size: 5rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--color-accent);
-            line-height: 0.9;
-            margin-bottom: 0.5rem;
-            text-transform: uppercase;
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
         }
 
         .brand-text {
             font-family: var(--font-display);
-            letter-spacing: 0.3em;
-            font-size: 1rem;
-            color: var(--color-text-muted);
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--color-text);
             text-transform: uppercase;
             margin-top: 1rem;
         }
 
-        /* Typography */
         h2 {
-            font-family: var(--font-display);
             font-size: 2.2rem;
-            font-weight: 300;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             border-left: 2px solid var(--color-accent);
             padding-left: 1.5rem;
-            color: var(--color-text);
         }
 
         h3 {
-            font-family: var(--font-display);
             font-size: 1.5rem;
-            color: var(--color-accent);
-            margin-bottom: 1rem;
+            font-weight: 400;
+            margin-bottom: 0.75rem;
             margin-top: 2rem;
         }
 
         p {
+            color: var(--color-text-muted);
+            font-family: var(--font-body);
+            font-weight: 300;
+            font-size: 1.125rem;
             margin-bottom: 1.5rem;
-            font-size: 1.05rem;
-            color: var(--color-text);
         }
 
         .lead-text {
-            font-size: 1.3rem;
-            font-weight: 300;
-            line-height: 1.7;
-            color: var(--color-text-muted);
+            font-size: 1.25rem;
         }
 
         /* Content Blocks */
@@ -247,14 +244,40 @@
         /* Logo Component */
         .logo {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.25rem;
             text-decoration: none;
+            width: max-content;
         }
 
         .logo svg {
-            width: 32px;
-            height: 32px;
+            width: 48px;
+            height: 48px;
+        }
+
+        .logo .brand-text-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .logo .brand-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--color-text);
+            margin-bottom: 2px;
+        }
+
+        .logo .brand-subtitle {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--color-text);
         }
 
         /* Loading spinner para el PDF */
@@ -315,42 +338,64 @@
     <div class="catalog-container" id="catalog-content">
 
         <!-- PAGE 1: COVER -->
-        <div class="page">
-            <div class="cover-header">
-                <div class="logo">
-                    <svg viewBox="0 0 100 100" fill="none">
+        <div class="page" style="padding: 0; display: flex; flex-direction: column;">
+            <div
+                style="position: relative; width: 100%; height: 60%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden;">
+                <!-- Full width background image with gradient overlay -->
+                <img src="img/terra-catalog/cover.png" alt="Terra Model"
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <div
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(9, 9, 11, 0.7) 0%, rgba(9, 9, 11, 0.4) 50%, rgba(9, 9, 11, 0.95) 100%); z-index: 2;">
+                </div>
+
+                <!-- Logo Top Left Overlay (Absolute) -->
+                <div class="logo"
+                    style="position: absolute; top: 3rem; left: 3rem; z-index: 3; align-items: flex-start; gap: 0.5rem; flex-direction: row;">
+                    <svg viewBox="0 0 100 100" fill="none" style="width: 48px; height: 48px;">
                         <path d="M 40,88 L 12,88 L 12,12 L 40,12 L 40,38 L 68,38" stroke="#c2a77d" stroke-width="8"
                             stroke-linecap="round" stroke-linejoin="round" />
                         <path d="M 60,12 L 88,12 L 88,88 L 60,88 L 60,62 L 32,62" stroke="#c2a77d" stroke-width="8"
                             stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
-                    <span class="brand-text" style="margin: 0;">Habitec Haus</span>
+                    <div class="brand-text-container" style="align-items: flex-start;">
+                        <span class="brand-title" style="color: #fafafa;">HABITEC</span>
+                        <span class="brand-subtitle" style="color: #fafafa;">HAUS</span>
+                    </div>
                 </div>
-                <div style="margin-top: 6rem;">
-                    <h1 class="linea-title">Línea<br>TERRA</h1>
-                    <p class="brand-text">Módulos Habitables</p>
+
+                <!-- Hero Text Overlay -->
+                <div style="position: relative; z-index: 3; max-width: 800px; padding: 0 2rem; margin-top: 5rem;">
+                    <div class="brand-text"
+                        style="color: var(--color-accent); margin-bottom: 1rem; letter-spacing: 0.3em; margin-top: 0; text-transform: uppercase;">
+                        LÍNEA TERRA</div>
+                    <h1 class="linea-title" style="color: #fafafa; margin-bottom: 1rem;">Tu nuevo espacio,<br>sin obra
+                        tradicional.</h1>
+                    <p style="color: #a1a1aa; font-weight: 300; font-size: 1.25rem; margin-bottom: 2.5rem;">
+                        Construcción modular rápida, limpia y con calidad de autor.
+                    </p>
                 </div>
             </div>
 
-            <div class="image-wrapper" style="height: 480px; margin-bottom: 4rem;">
-                <img src="img/terra-catalog/cover.png" alt="Terra Model">
-            </div>
+            <!-- Intro text area below hero -->
+            <div style="flex: 1; padding: 4rem 5rem; display: flex; flex-direction: column;">
+                <div style="max-width: 800px;">
+                    <p class="lead-text">
+                        Habitec presenta la Línea TERRA, una línea de módulos habitables contemporáneos diseñada para
+                        quienes buscan calidad constructiva, eficiencia y diseño, con tiempos de ejecución notablemente
+                        reducidos.
+                    </p>
+                    <p class="lead-text">
+                        Pensados para nuevas formas de habitar, trabajar y emprender, los módulos TERRA ofrecen una
+                        solución
+                        arquitectónica flexible, elegante y funcional, sin recurrir a la obra tradicional.
+                    </p>
+                </div>
 
-            <div style="max-width: 800px;">
-                <p class="lead-text">
-                    Habitec presenta la Línea TERRA, una línea de módulos habitables contemporáneos diseñada para
-                    quienes buscan calidad constructiva, eficiencia y diseño, con tiempos de ejecución notablemente
-                    reducidos.
-                </p>
-                <p class="lead-text">
-                    Pensados para nuevas formas de habitar, trabajar y emprender, los módulos TERRA ofrecen una solución
-                    arquitectónica flexible, elegante y funcional, sin recurrir a la obra tradicional.
-                </p>
-            </div>
-
-            <div class="footer">
-                <span>Catálogo de Producto 2026</span>
-                <span>Habitec Haus - Buenos Aires</span>
+                <div class="footer"
+                    style="margin-top: auto; border-top: 1px solid var(--color-border); padding-top: 2rem; display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted);">
+                    <span>Catálogo de Producto 2026</span>
+                    <span>Habitec Haus - Buenos Aires</span>
+                </div>
             </div>
         </div>
 
@@ -567,6 +612,14 @@
             setTimeout(() => {
                 html2pdf().set(opt).from(element).save().then(() => {
                     document.getElementById('loading-overlay').style.display = 'none';
+                }).catch(err => {
+                    console.error("Error generating PDF:", err);
+                    document.getElementById('loading-overlay').style.display = 'none';
+                    if (window.location.protocol === 'file:') {
+                        alert("Error de seguridad del navegador: El PDF no se puede generar abriendo el archivo directamente con doble clic (file://). \n\nPara descargar el PDF con imágenes locales, debes abrir la página web desde un servidor local (por ejemplo, usando la extensión 'Live Server' en VS Code o similar) o cuando la página esté subida a internet.");
+                    } else {
+                        alert("Ocurrió un error al generar el PDF. Verifica la consola para más detalles.");
+                    }
                 });
             }, 500);
         }
