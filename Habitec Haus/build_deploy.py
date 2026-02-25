@@ -2,7 +2,8 @@ import os
 import shutil
 import re
 
-base_dir = "/Users/javiercsecs/Documents/Habitec Haus 2/Habitec Haus"
+# Resolve base_dir relative to the script location
+base_dir = os.path.dirname(os.path.abspath(__file__))
 website_dir = os.path.join(base_dir, "Website")
 deploy_dir = os.path.join(base_dir, "netlify_deploy")
 
